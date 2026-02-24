@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Vente d'Ignames Abidjan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bordeaux: #7B1A2A;
+      --bordeaux-dark: #4E0E18;
+      --bordeaux-light: #A62036;
+      --cream: #FDF6ED;
+      --gold: #C8922A;
+      --gold-light: #E8B84B;
+      --text-dark: #1A0A0C;
+      --text-mid: #5C3340;
+      --white: #FFFFFF;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background: var(--cream);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ── */
+    header {
+      background: linear-gradient(135deg, var(--bordeaux-dark) 0%, var(--bordeaux) 60%, var(--bordeaux-light) 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 30% 70%, rgba(200,146,42,0.18) 0%, transparent 60%),
+                  radial-gradient(ellipse at 80% 20%, rgba(255,255,255,0.05) 0%, transparent 50%);
+    }
+
+    header::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0; right: 0;
+      height: 80px;
+      background: var(--cream);
+      clip-path: ellipse(55% 100% at 50% 100%);
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--white);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 6px 18px;
+      border-radius: 30px;
+      margin-bottom: 24px;
+      animation: fadeDown 0.8s ease both;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 8vw, 5.5rem);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.05;
+      margin-bottom: 10px;
+      animation: fadeDown 0.9s ease 0.1s both;
+    }
+
+    h1 span { color: var(--gold-light); }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      color: rgba(255,255,255,0.75);
+      font-weight: 300;
+      letter-spacing: 1px;
+      margin-bottom: 40px;
+      animation: fadeDown 1s ease 0.2s both;
+    }
+
+    .hero-city {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255,255,255,0.6);
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 50px;
+      animation: fadeDown 1.1s ease 0.3s both;
+    }
+
+    .hero-city::before, .hero-city::after {
+      content: '';
+      display: block;
+      height: 1px;
+      width: 40px;
+      background: rgba(255,255,255,0.3);
+    }
+
+    .btn-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #25D366;
+      color: white;
+      font-family: 'Lato', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 1px;
+      padding: 16px 36px;
+      border-radius: 50px;
+      text-decoration: none;
+      box-shadow: 0 8px 30px rgba(37,211,102,0.35);
+      transition: transform 0.2s, box-shadow 0.2s;
+      animation: fadeUp 1s ease 0.4s both;
+    }
+
+    .btn-whatsapp:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 40px rgba(37,211,102,0.45);
+    }
+
+    .btn-whatsapp svg { width: 22px; height: 22px; fill: white; flex-shrink: 0; }
+
+    /* ── PRODUITS ── */
+    section.produits {
+      padding: 100px 20px 80px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      text-align: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 700;
+      color: var(--bordeaux-dark);
+      margin-bottom: 60px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 6px 30px rgba(123,26,42,0.10);
+      transition: transform 0.3s, box-shadow 0.3s;
+      position: relative;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 16px 50px rgba(123,26,42,0.18);
+    }
+
+    .card-top {
+      background: linear-gradient(135deg, var(--bordeaux) 0%, var(--bordeaux-dark) 100%);
+      padding: 40px 30px 30px;
+      text-align: center;
+      position: relative;
+    }
+
+    .card-emoji {
+      font-size: 4rem;
+      display: block;
+      margin-bottom: 12px;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.25));
+    }
+
+    .card-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: white;
+    }
+
+    .card-tag {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: var(--gold);
+      color: white;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+
+    .card-body {
+      padding: 24px 28px 28px;
+    }
+
+    .card-desc {
+      color: var(--text-mid);
+      font-size: 0.9rem;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .card-price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid rgba(123,26,42,0.1);
+      padding-top: 18px;
+    }
+
+    .card-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--bordeaux);
+    }
+
+    .card-unit {
+      font-size: 0.8rem;
+      color: var(--text-mid);
+      font-weight: 300;
+    }
+
+    .btn-card {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bordeaux);
+      color: white;
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 1px;
+      padding: 10px 20px;
+      border-radius: 30px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .btn-card:hover {
+      background: var(--bordeaux-light);
+      transform: scale(1.04);
+    }
+
+    /* ── POURQUOI ── */
+    section.pourquoi {
+      background: linear-gradient(135deg, var(--bordeaux-dark), var(--bordeaux));
+      padding: 90px 20px;
+      text-align: center;
+      clip-path: polygon(0 6%, 100% 0, 100% 94%, 0 100%);
+      margin: 40px 0;
+    }
+
+    section.pourquoi .section-label { color: var(--gold-light); }
+    section.pourquoi .section-title { color: white; margin-bottom: 50px; }
+
+    .avantages {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 30px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .avantage {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 16px;
+      padding: 32px 24px;
+      transition: background 0.3s;
+    }
+
+    .avantage:hover { background: rgba(255,255,255,0.14); }
+
+    .avantage-icon { font-size: 2.4rem; margin-bottom: 14px; }
+
+    .avantage h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: white;
+      margin-bottom: 8px;
+    }
+
+    .avantage p {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.6;
+    }
+
+    /* ── COMMANDE ── */
+    section.commande {
+      padding: 80px 20px 100px;
+      max-width: 700px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .commande-box {
+      background: white;
+      border-radius: 24px;
+      padding: 50px 40px;
+      box-shadow: 0 10px 50px rgba(123,26,42,0.12);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .commande-box::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--bordeaux), var(--gold), var(--bordeaux-light));
+    }
+
+    .commande-box h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: var(--bordeaux-dark);
+      margin-bottom: 12px;
+    }
+
+    .commande-box p {
+      color: var(--text-mid);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      margin-bottom: 30px;
+    }
+
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      text-align: left;
+      margin-bottom: 36px;
+    }
+
+    .step {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: var(--cream);
+      padding: 14px 18px;
+      border-radius: 12px;
+    }
+
+    .step-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--bordeaux);
+      color: white;
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step span { color: var(--text-dark); font-size: 0.92rem; }
+
+    .btn-whatsapp-big {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: #25D366;
+      color: white;
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: 0.5px;
+      padding: 18px 44px;
+      border-radius: 50px;
+      text-decoration: none;
+      box-shadow: 0 8px 30px rgba(37,211,102,0.35);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-whatsapp-big:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 40px rgba(37,211,102,0.45);
+    }
+
+    .btn-whatsapp-big svg { width: 24px; height: 24px; fill: white; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--bordeaux-dark);
+      color: rgba(255,255,255,0.6);
+      text-align: center;
+      padding: 30px 20px;
+      font-size: 0.85rem;
+    }
+
+    footer strong { color: white; }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width: 500px) {
+      .commande-box { padding: 36px 22px; }
+      h1 { font-size: 2.6rem; }
+    }
+
+    /* ── NAV ANCRES ── */
+    .site-nav {
+      position: sticky; top: 0; z-index: 50;
+      background: var(--bordeaux-dark);
+      display: flex; justify-content: center; gap: 6px;
+      padding: 10px 16px; flex-wrap: wrap;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+    }
+    .site-nav a {
+      color: rgba(255,255,255,0.75); text-decoration: none;
+      font-size: 0.8rem; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; padding: 7px 14px; border-radius: 20px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .site-nav a:hover { background: rgba(255,255,255,0.15); color: white; }
+
+    /* ── FORMULAIRES COMMUNS ── */
+    .forms-section {
+      padding: 80px 20px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .form-block {
+      background: white; border-radius: 24px;
+      padding: 44px 40px; margin-bottom: 40px;
+      box-shadow: 0 6px 30px rgba(123,26,42,0.10);
+      position: relative; overflow: hidden;
+    }
+    .form-block::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 5px;
+    }
+    .form-block.commande-form::before { background: linear-gradient(90deg, var(--bordeaux), var(--gold)); }
+    .form-block.contact-form::before  { background: linear-gradient(90deg, var(--gold), #e88a2a); }
+    .form-block.avis-form::before     { background: linear-gradient(90deg, #2a7ae8, #5e2ae8); }
+    .form-block.newsletter-form::before { background: linear-gradient(90deg, var(--green,#1A7A3C), #4CAF50); }
+
+    .form-block-icon { font-size: 2.4rem; margin-bottom: 10px; display: block; }
+    .form-block h2 {
+      font-family: 'Playfair Display', serif; font-size: 1.7rem;
+      color: var(--bordeaux-dark); margin-bottom: 6px;
+    }
+    .form-block .form-desc {
+      color: var(--text-mid); font-size: 0.9rem; margin-bottom: 28px; line-height: 1.6;
+    }
+    .frow { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+    .frow.full { grid-template-columns: 1fr; }
+    @media(max-width:560px){ .frow { grid-template-columns: 1fr; } }
+    .fgroup { display: flex; flex-direction: column; gap: 7px; }
+    .fgroup label { font-size: 0.75rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--text-mid); }
+    .fgroup input, .fgroup textarea, .fgroup select {
+      padding: 13px 15px; border: 2px solid #e8ddd5; border-radius: 12px;
+      font-family: 'Lato', sans-serif; font-size: 0.95rem; color: var(--text-dark);
+      outline: none; transition: border 0.2s; resize: vertical;
+    }
+    .fgroup input:focus, .fgroup textarea:focus, .fgroup select:focus { border-color: var(--bordeaux); }
+    .fgroup select { appearance: none; background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%235C3340' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 14px center; }
+
+    /* Étoiles */
+    .stars { display: flex; gap: 8px; margin-bottom: 6px; }
+    .stars input[type=radio] { display: none; }
+    .stars label { font-size: 2rem; cursor: pointer; color: #ddd; transition: color 0.15s; }
+    .stars input[type=radio]:checked ~ label,
+    .stars label:hover,
+    .stars label:hover ~ label { color: var(--gold); }
+    .stars { flex-direction: row-reverse; justify-content: flex-end; }
+
+    /* Checkbox newsletter */
+    .check-row { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+    .check-row input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--bordeaux); cursor: pointer; }
+    .check-row label { font-size: 0.88rem; color: var(--text-mid); cursor: pointer; }
+
+    /* Boutons submit */
+    .btn-submit {
+      padding: 14px 36px; border: none; border-radius: 50px;
+      font-family: 'Lato', sans-serif; font-weight: 700; font-size: 0.95rem;
+      letter-spacing: 1px; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
+      display: inline-flex; align-items: center; gap: 8px; color: white;
+    }
+    .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.18); }
+    .btn-submit.bordeaux { background: var(--bordeaux); }
+    .btn-submit.gold     { background: var(--gold); }
+    .btn-submit.blue     { background: #2a7ae8; }
+    .btn-submit.green    { background: #1A7A3C; }
+
+    /* Confirmation message */
+    .form-success {
+      display: none; margin-top: 20px;
+      background: #edfbf2; border: 1px solid #a3e6bc; border-radius: 12px;
+      padding: 16px 20px; color: #1A7A3C; font-weight: 700; font-size: 0.95rem;
+    }
+
+    /* Avis déjà soumis */
+    .avis-list { margin-top: 30px; border-top: 1px solid #e8ddd5; padding-top: 24px; }
+    .avis-list h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--bordeaux-dark); margin-bottom: 16px; }
+    .avis-item { background: var(--cream); border-radius: 12px; padding: 16px 18px; margin-bottom: 12px; }
+    .avis-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+    .avis-name { font-weight: 700; color: var(--bordeaux-dark); font-size: 0.9rem; }
+    .avis-stars { color: var(--gold); font-size: 0.9rem; }
+    .avis-text { color: var(--text-mid); font-size: 0.88rem; line-height: 1.5; }
+    .avis-date { font-size: 0.75rem; color: #aaa; margin-top: 6px; }
+    .no-avis { color: var(--text-mid); font-size: 0.88rem; font-style: italic; }
+
+    /* ── SECTION NEWSLETTER ── */
+    .newsletter-form .nl-perks { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+    .nl-perk { background: var(--cream); border-radius: 30px; padding: 7px 16px; font-size: 0.82rem; color: var(--text-mid); }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════ NAV ═══════════ -->
+<nav class="site-nav">
+  <a href="#produits">🍠 Produits</a>
+  <a href="#commander">🛒 Commander</a>
+  <a href="#contact">✉️ Contact</a>
+  <a href="#avis">⭐ Avis</a>
+  <a href="#newsletter">📧 Newsletter</a>
+</nav>
+
+<!-- ═══════════ HERO ═══════════ -->
+<header>
+  <div class="badge">🌿 Produits 100% Naturels</div>
+  <h1>Vente d'<span>Ignames</span><br>Abidjan</h1>
+  <p class="hero-sub">Fraîches · De qualité · Directement du producteur</p>
+  <div class="hero-city">Abidjan, Côte d'Ivoire</div>
+  <a class="btn-whatsapp" href="https://wa.me/2250546622177?text=Bonjour%2C%20je%20voudrais%20commander%20des%20ignames" target="_blank">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
+    </svg>
+    Commander sur WhatsApp
+  </a>
+</header>
+
+<!-- ═══════════ PRODUITS ═══════════ -->
+<section class="produits" id="produits">
+  <p class="section-label">Notre catalogue</p>
+  <h2 class="section-title">Nos Variétés d'Ignames</h2>
+
+  <div class="cards">
+
+    <!-- Kponan -->
+    <div class="card">
+      <div class="card-top">
+        <span class="card-tag">⭐ Premium</span>
+        <span class="card-emoji">🍠</span>
+        <div class="card-name">Igname Kponan</div>
+      </div>
+      <div class="card-body">
+        <p class="card-desc">L'igname Kponan est la variété la plus prisée d'Abidjan. Chair ferme, goût riche et savoureux. Idéale pour le foutou, le ragoût ou bouillie.</p>
+        <div class="card-price-row">
+          <div>
+            <div class="card-price">600 F</div>
+            <div class="card-unit">par kilogramme</div>
+          </div>
+          <a class="btn-card" href="https://wa.me/2250546622177?text=Bonjour%2C%20je%20voudrais%20commander%20de%20l%27igname%20Kponan" target="_blank">
+            Commander →
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Assawa -->
+    <div class="card">
+      <div class="card-top">
+        <span class="card-emoji">🍠</span>
+        <div class="card-name">Igname Assawa</div>
+      </div>
+      <div class="card-body">
+        <p class="card-desc">L'igname Assawa, douce et légèrement farineuse. Parfaite pour les plats en sauce, les fritures ou la purée d'igname maison.</p>
+        <div class="card-price-row">
+          <div>
+            <div class="card-price">500 F</div>
+            <div class="card-unit">par kilogramme</div>
+          </div>
+          <a class="btn-card" href="https://wa.me/2250546622177?text=Bonjour%2C%20je%20voudrais%20commander%20de%20l%27igname%20Assawa" target="_blank">
+            Commander →
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Krinkrin -->
+    <div class="card">
+      <div class="card-top">
+        <span class="card-emoji">🍠</span>
+        <div class="card-name">Igname Krinkrin</div>
+      </div>
+      <div class="card-body">
+        <p class="card-desc">L'igname Krinkrin, variété locale appréciée pour sa texture moelleuse et son goût authentique. Excellente pour la soupe et les plats traditionnels.</p>
+        <div class="card-price-row">
+          <div>
+            <div class="card-price">500 F</div>
+            <div class="card-unit">par kilogramme</div>
+          </div>
+          <a class="btn-card" href="https://wa.me/2250546622177?text=Bonjour%2C%20je%20voudrais%20commander%20de%20l%27igname%20Krinkrin" target="_blank">
+            Commander →
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════ POURQUOI ═══════════ -->
+<section class="pourquoi">
+  <p class="section-label">Nos engagements</p>
+  <h2 class="section-title">Pourquoi Nous Choisir ?</h2>
+
+  <div class="avantages">
+    <div class="avantage">
+      <div class="avantage-icon">🌱</div>
+      <h3>100 % Naturel</h3>
+      <p>Cultivées sans pesticides artificiels, nos ignames sont fraîches et saines pour toute votre famille.</p>
+    </div>
+    <div class="avantage">
+      <div class="avantage-icon">🚚</div>
+      <h3>Livraison Rapide</h3>
+      <p>Commandez le matin, recevez chez vous dans la journée. Disponible partout à Abidjan.</p>
+    </div>
+    <div class="avantage">
+      <div class="avantage-icon">✅</div>
+      <h3>Qualité Garantie</h3>
+      <p>Chaque igname est sélectionnée à la main. Pas satisfait ? Nous vous remboursons.</p>
+    </div>
+    <div class="avantage">
+      <div class="avantage-icon">💰</div>
+      <h3>Prix Honnêtes</h3>
+      <p>Directement du producteur à votre table. Pas d'intermédiaires, pas de surprises sur les prix.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ COMMANDE ═══════════ -->
+<!-- ═══════════ FORMULAIRES ═══════════ -->
+<div class="forms-section">
+
+  <!-- 1. FORMULAIRE DE COMMANDE -->
+  <div class="form-block commande-form" id="commander">
+    <span class="form-block-icon">🛒</span>
+    <h2>Passer une Commande</h2>
+    <p class="form-desc">Remplissez ce formulaire et nous vous contactons rapidement sur WhatsApp pour confirmer votre livraison à Abidjan.</p>
+
+    <div class="frow">
+      <div class="fgroup">
+        <label>Votre prénom *</label>
+        <input type="text" id="cmd-nom" placeholder="Ex: Kouamé"/>
+      </div>
+      <div class="fgroup">
+        <label>Votre téléphone *</label>
+        <input type="tel" id="cmd-tel" placeholder="Ex: 07 00 00 00 00"/>
+      </div>
+    </div>
+    <div class="frow">
+      <div class="fgroup">
+        <label>Variété d'igname *</label>
+        <select id="cmd-variete">
+          <option value="">-- Choisissez --</option>
+          <option value="Kponan">Igname Kponan – 600 F/kg</option>
+          <option value="Assawa">Igname Assawa – 500 F/kg</option>
+          <option value="Krinkrin">Igname Krinkrin – 500 F/kg</option>
+        </select>
+      </div>
+      <div class="fgroup">
+        <label>Quantité (kg) *</label>
+        <input type="number" id="cmd-qte" placeholder="Ex: 5" min="1"/>
+      </div>
+    </div>
+    <div class="frow full" id="total-row" style="display:none; margin-bottom:0;">
+      <div style="background: linear-gradient(135deg, var(--bordeaux-dark), var(--bordeaux)); border-radius:16px; padding:20px 24px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+        <div style="color:rgba(255,255,255,0.8); font-size:0.9rem;">
+          <span id="total-detail" style="font-weight:400;"></span>
+        </div>
+        <div style="text-align:right;">
+          <div style="color:rgba(255,255,255,0.65); font-size:0.75rem; letter-spacing:2px; text-transform:uppercase; margin-bottom:4px;">Total à payer</div>
+          <div id="total-montant" style="font-family:'Playfair Display',serif; font-size:2.2rem; font-weight:900; color:var(--gold-light);"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="frow full">
+      <div class="fgroup">
+        <label>Adresse de livraison *</label>
+        <input type="text" id="cmd-adresse" placeholder="Quartier, rue, commune… Ex: Cocody, Rue des Jardins"/>
+      </div>
+    </div>
+    <div class="frow full">
+      <div class="fgroup">
+        <label>Note / Instructions</label>
+        <textarea id="cmd-note" rows="2" placeholder="Ex: Livraison après 18h, appeler avant d'arriver…"></textarea>
+      </div>
+    </div>
+
+    <button class="btn-submit bordeaux" onclick="envoyerCommande()">
+      🛒 Envoyer ma commande sur WhatsApp
+    </button>
+    <div class="form-success" id="cmd-success">✅ Votre commande a été envoyée ! Nous vous contactons très bientôt.</div>
+  </div>
+
+  <!-- 2. FORMULAIRE DE CONTACT -->
+  <div class="form-block contact-form" id="contact">
+    <span class="form-block-icon">✉️</span>
+    <h2>Nous Contacter</h2>
+    <p class="form-desc">Une question sur nos produits, les prix ou la livraison ? Écrivez-nous, nous répondons rapidement.</p>
+
+    <div class="frow">
+      <div class="fgroup">
+        <label>Votre nom *</label>
+        <input type="text" id="ct-nom" placeholder="Votre nom"/>
+      </div>
+      <div class="fgroup">
+        <label>Votre téléphone *</label>
+        <input type="tel" id="ct-tel" placeholder="Ex: 07 00 00 00 00"/>
+      </div>
+    </div>
+    <div class="frow full">
+      <div class="fgroup">
+        <label>Sujet *</label>
+        <select id="ct-sujet">
+          <option value="">-- Choisissez un sujet --</option>
+          <option>Question sur les produits</option>
+          <option>Question sur la livraison</option>
+          <option>Question sur les prix</option>
+          <option>Commande en gros / grossiste</option>
+          <option>Autre</option>
+        </select>
+      </div>
+    </div>
+    <div class="frow full">
+      <div class="fgroup">
+        <label>Votre message *</label>
+        <textarea id="ct-msg" rows="4" placeholder="Écrivez votre message ici…"></textarea>
+      </div>
+    </div>
+
+    <button class="btn-submit gold" onclick="envoyerContact()">
+      ✉️ Envoyer le message
+    </button>
+    <div class="form-success" id="ct-success">✅ Message envoyé ! Nous vous répondons très vite sur WhatsApp.</div>
+  </div>
+
+  <!-- 3. AVIS CLIENTS -->
+  <div class="form-block avis-form" id="avis">
+    <span class="form-block-icon">⭐</span>
+    <h2>Donner votre Avis</h2>
+    <p class="form-desc">Vous avez commandé chez nous ? Partagez votre expérience pour aider les autres clients.</p>
+
+    <div class="frow">
+      <div class="fgroup">
+        <label>Votre prénom *</label>
+        <input type="text" id="av-nom" placeholder="Ex: Marie"/>
+      </div>
+      <div class="fgroup">
+        <label>Note *</label>
+        <div class="stars">
+          <input type="radio" name="etoiles" id="e5" value="5"/><label for="e5">★</label>
+          <input type="radio" name="etoiles" id="e4" value="4"/><label for="e4">★</label>
+          <input type="radio" name="etoiles" id="e3" value="3"/><label for="e3">★</label>
+          <input type="radio" name="etoiles" id="e2" value="2"/><label for="e2">★</label>
+          <input type="radio" name="etoiles" id="e1" value="1"/><label for="e1">★</label>
+        </div>
+      </div>
+    </div>
+    <div class="frow full">
+      <div class="fgroup">
+        <label>Votre commentaire *</label>
+        <textarea id="av-msg" rows="3" placeholder="Ex: Les ignames Kponan sont excellentes, très fraîches…"></textarea>
+      </div>
+    </div>
+
+    <button class="btn-submit blue" onclick="envoyerAvis()">
+      ⭐ Publier mon avis
+    </button>
+    <div class="form-success" id="av-success">✅ Merci pour votre avis ! Il est maintenant visible ci-dessous.</div>
+
+    <!-- Liste des avis -->
+    <div class="avis-list">
+      <h3>Avis des clients</h3>
+      <div id="avis-liste">
+        <div class="avis-item">
+          <div class="avis-header">
+            <span class="avis-name">Adjoua K.</span>
+            <span class="avis-stars">★★★★★</span>
+          </div>
+          <div class="avis-text">Les ignames Kponan sont incroyables ! Très fraîches, livraison rapide. Je recommande vivement.</div>
+          <div class="avis-date">15 février 2026</div>
+        </div>
+        <div class="avis-item">
+          <div class="avis-header">
+            <span class="avis-name">Konan B.</span>
+            <span class="avis-stars">★★★★★</span>
+          </div>
+          <div class="avis-text">Meilleure igname d'Abidjan ! Prix honnêtes et vendeur très sérieux.</div>
+          <div class="avis-date">10 février 2026</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. NEWSLETTER -->
+  <div class="form-block newsletter-form" id="newsletter">
+    <span class="form-block-icon">📧</span>
+    <h2>Inscription à la Newsletter</h2>
+    <p class="form-desc">Recevez nos promotions, nouveaux produits et offres spéciales directement sur WhatsApp !</p>
+
+    <div class="nl-perks">
+      <span class="nl-perk">🎁 Offres exclusives</span>
+      <span class="nl-perk">🆕 Nouveaux produits</span>
+      <span class="nl-perk">💰 Prix spéciaux</span>
+      <span class="nl-perk">🚚 Promos livraison</span>
+    </div>
+
+    <div class="frow">
+      <div class="fgroup">
+        <label>Votre prénom *</label>
+        <input type="text" id="nl-nom" placeholder="Ex: Fatou"/>
+      </div>
+      <div class="fgroup">
+        <label>Votre WhatsApp *</label>
+        <input type="tel" id="nl-tel" placeholder="Ex: 07 00 00 00 00"/>
+      </div>
+    </div>
+    <div class="check-row">
+      <input type="checkbox" id="nl-accord" checked/>
+      <label for="nl-accord">J'accepte de recevoir des messages promotionnels sur WhatsApp</label>
+    </div>
+
+    <button class="btn-submit green" onclick="inscrireNewsletter()">
+      📧 Je m'inscris
+    </button>
+    <div class="form-success" id="nl-success">✅ Inscription confirmée ! Vous recevrez bientôt nos offres sur WhatsApp.</div>
+  </div>
+
+</div>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer>
+  <p><strong>Vente d'Ignames Abidjan</strong> · Abidjan, Côte d'Ivoire</p>
+  <p style="margin-top:6px">📞 <a href="tel:+2250546622177" style="color:inherit">+225 05 46 62 21 77</a> · Disponible 7j/7 via WhatsApp</p>
+  <p style="margin-top:14px; font-size:0.75rem; opacity:0.5">© 2026 Vente d'Ignames Abidjan. Tous droits réservés.</p>
+</footer>
+
+<script>
+  // ── CALCUL TOTAL ──
+  const PRIX = { Kponan: 600, Assawa: 500, Krinkrin: 500 };
+
+  function calculerTotal() {
+    const variete = document.getElementById('cmd-variete').value;
+    const qte = parseFloat(document.getElementById('cmd-qte').value);
+    const row = document.getElementById('total-row');
+
+    if (variete && qte > 0 && PRIX[variete]) {
+      const prix = PRIX[variete];
+      const total = prix * qte;
+      document.getElementById('total-detail').textContent = `Igname ${variete} · ${prix.toLocaleString('fr-FR')} F/kg × ${qte} kg`;
+      document.getElementById('total-montant').textContent = total.toLocaleString('fr-FR') + ' FCFA';
+      row.style.display = 'block';
+    } else {
+      row.style.display = 'none';
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('cmd-variete').addEventListener('change', calculerTotal);
+    document.getElementById('cmd-qte').addEventListener('input', calculerTotal);
+  });
+
+
+
+  function showSuccess(id) {
+    const el = document.getElementById(id);
+    el.style.display = 'block';
+    setTimeout(() => el.style.display = 'none', 5000);
+  }
+
+  // ── COMMANDE ──
+  function envoyerCommande() {
+    const nom     = document.getElementById('cmd-nom').value.trim();
+    const tel     = document.getElementById('cmd-tel').value.trim();
+    const variete = document.getElementById('cmd-variete').value;
+    const qte     = document.getElementById('cmd-qte').value;
+    const adresse = document.getElementById('cmd-adresse').value.trim();
+    const note    = document.getElementById('cmd-note').value.trim();
+
+    if (!nom || !tel || !variete || !qte || !adresse) {
+      alert('⚠️ Veuillez remplir tous les champs obligatoires (*)');
+      return;
+    }
+    const prix  = PRIX[variete] || 0;
+    const total = prix * parseFloat(qte);
+    let msg = `🛒 *NOUVELLE COMMANDE*\n\n`;
+    msg += `👤 Nom : ${nom}\n`;
+    msg += `📞 Téléphone : ${tel}\n`;
+    msg += `🍠 Variété : Igname ${variete}\n`;
+    msg += `⚖️ Quantité : ${qte} kg\n`;
+    msg += `💰 Prix unitaire : ${prix.toLocaleString('fr-FR')} F/kg\n`;
+    msg += `💵 *Total : ${total.toLocaleString('fr-FR')} FCFA*\n`;
+    msg += `📍 Adresse : ${adresse}\n`;
+    if (note) msg += `📝 Note : ${note}\n`;
+    msg += `\nMerci de confirmer ma commande !`;
+
+    window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`, '_blank');
+    showSuccess('cmd-success');
+
+    // Reset
+    ['cmd-nom','cmd-tel','cmd-qte','cmd-adresse','cmd-note'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('cmd-variete').value = '';
+  }
+
+  // ── CONTACT ──
+  function envoyerContact() {
+    const nom   = document.getElementById('ct-nom').value.trim();
+    const tel   = document.getElementById('ct-tel').value.trim();
+    const sujet = document.getElementById('ct-sujet').value;
+    const msg2  = document.getElementById('ct-msg').value.trim();
+
+    if (!nom || !tel || !sujet || !msg2) {
+      alert('⚠️ Veuillez remplir tous les champs obligatoires (*)');
+      return;
+    }
+    let msg = `✉️ *MESSAGE DE CONTACT*\n\n`;
+    msg += `👤 Nom : ${nom}\n`;
+    msg += `📞 Téléphone : ${tel}\n`;
+    msg += `📌 Sujet : ${sujet}\n`;
+    msg += `💬 Message : ${msg2}`;
+
+    window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`, '_blank');
+    showSuccess('ct-success');
+
+    ['ct-nom','ct-tel','ct-msg'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('ct-sujet').value = '';
+  }
+
+  // ── AVIS ──
+  function envoyerAvis() {
+    const nom    = document.getElementById('av-nom').value.trim();
+    const note   = document.querySelector('input[name="etoiles"]:checked');
+    const texte  = document.getElementById('av-msg').value.trim();
+
+    if (!nom || !note || !texte) {
+      alert('⚠️ Veuillez remplir votre nom, donner une note et écrire un commentaire.');
+      return;
+    }
+    const etoiles = parseInt(note.value);
+    const stars   = '★'.repeat(etoiles) + '☆'.repeat(5 - etoiles);
+    const today   = new Date().toLocaleDateString('fr-FR', { day:'numeric', month:'long', year:'numeric' });
+
+    // Ajouter à la liste locale
+    const liste = document.getElementById('avis-liste');
+    const div   = document.createElement('div');
+    div.className = 'avis-item';
+    div.innerHTML = `
+      <div class="avis-header">
+        <span class="avis-name">${nom}</span>
+        <span class="avis-stars">${stars}</span>
+      </div>
+      <div class="avis-text">${texte}</div>
+      <div class="avis-date">${today}</div>
+    `;
+    liste.insertBefore(div, liste.firstChild);
+
+    showSuccess('av-success');
+    document.getElementById('av-nom').value = '';
+    document.getElementById('av-msg').value = '';
+    document.querySelectorAll('input[name="etoiles"]').forEach(r => r.checked = false);
+  }
+
+  // ── NEWSLETTER ──
+  function inscrireNewsletter() {
+    const nom    = document.getElementById('nl-nom').value.trim();
+    const tel    = document.getElementById('nl-tel').value.trim();
+    const accord = document.getElementById('nl-accord').checked;
+
+    if (!nom || !tel) {
+      alert('⚠️ Veuillez entrer votre prénom et votre numéro WhatsApp.');
+      return;
+    }
+    if (!accord) {
+      alert('⚠️ Veuillez accepter de recevoir les messages promotionnels.');
+      return;
+    }
+    let msg = `📧 *INSCRIPTION NEWSLETTER*\n\n`;
+    msg += `👤 Prénom : ${nom}\n`;
+    msg += `📞 WhatsApp : ${tel}\n`;
+    msg += `✅ Accepte de recevoir les offres et promotions.`;
+
+    window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`, '_blank');
+    showSuccess('nl-success');
+
+    document.getElementById('nl-nom').value = '';
+    document.getElementById('nl-tel').value = '';
+  }
+</script>
+</body>
+</html>
