@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin – Vente d'Ignames Abidjan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bordeaux: #7B1A2A;
+      --bordeaux-dark: #4E0E18;
+      --bordeaux-light: #A62036;
+      --cream: #FDF6ED;
+      --gold: #C8922A;
+      --gold-light: #E8B84B;
+      --green: #1A7A3C;
+      --green-light: #22a052;
+      --red: #c0392b;
+      --text-dark: #1A0A0C;
+      --text-mid: #5C3340;
+      --white: #FFFFFF;
+      --gray: #f4f0eb;
+      --border: #e8ddd5;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:'Lato',sans-serif; background:var(--cream); color:var(--text-dark); min-height:100vh; }
+
+    /* ── LOGIN ── */
+    #login-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--bordeaux-dark) 0%, var(--bordeaux) 60%, var(--bordeaux-light) 100%);
+    }
+    .login-box {
+      background: white;
+      border-radius: 24px;
+      padding: 50px 44px;
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+      position: relative;
+      overflow: hidden;
+    }
+    .login-box::before {
+      content:'';
+      position:absolute; top:0; left:0; right:0; height:5px;
+      background: linear-gradient(90deg, var(--bordeaux), var(--gold), var(--bordeaux-light));
+    }
+    .login-logo { font-size:3rem; margin-bottom:14px; }
+    .login-box h1 {
+      font-family:'Playfair Display',serif;
+      font-size:1.6rem; color:var(--bordeaux-dark); margin-bottom:6px;
+    }
+    .login-box p { color:var(--text-mid); font-size:0.9rem; margin-bottom:32px; }
+    .input-group { margin-bottom:18px; text-align:left; }
+    .input-group label { display:block; font-size:0.8rem; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:var(--text-mid); margin-bottom:8px; }
+    .input-group input {
+      width:100%; padding:14px 16px;
+      border:2px solid var(--border); border-radius:12px;
+      font-family:'Lato',sans-serif; font-size:1rem; color:var(--text-dark);
+      transition:border 0.2s;
+      outline:none;
+    }
+    .input-group input:focus { border-color:var(--bordeaux); }
+    .btn-login {
+      width:100%; padding:15px;
+      background:var(--bordeaux); color:white;
+      border:none; border-radius:12px;
+      font-family:'Lato',sans-serif; font-weight:700; font-size:1rem; letter-spacing:1px;
+      cursor:pointer; transition:background 0.2s, transform 0.2s;
+      margin-top:6px;
+    }
+    .btn-login:hover { background:var(--bordeaux-light); transform:translateY(-2px); }
+    .login-error {
+      background:#fff0f0; color:var(--red);
+      border:1px solid #ffd0d0; border-radius:10px;
+      padding:12px; font-size:0.88rem; margin-top:16px;
+      display:none;
+    }
+
+    /* ── ADMIN LAYOUT ── */
+    #admin-screen { display:none; }
+
+    .topbar {
+      background: linear-gradient(90deg, var(--bordeaux-dark), var(--bordeaux));
+      padding: 0 30px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+      position: sticky; top:0; z-index:100;
+    }
+    .topbar-left { display:flex; align-items:center; gap:12px; }
+    .topbar-left span { font-size:1.5rem; }
+    .topbar-title { font-family:'Playfair Display',serif; font-size:1.2rem; color:white; }
+    .topbar-sub { font-size:0.75rem; color:rgba(255,255,255,0.55); margin-top:1px; }
+    .btn-logout {
+      background:rgba(255,255,255,0.15); color:white;
+      border:1px solid rgba(255,255,255,0.25); border-radius:8px;
+      padding:8px 18px; font-family:'Lato',sans-serif; font-size:0.85rem;
+      cursor:pointer; transition:background 0.2s;
+    }
+    .btn-logout:hover { background:rgba(255,255,255,0.25); }
+
+    .admin-body { max-width:1100px; margin:0 auto; padding:40px 20px 80px; }
+
+    /* ── STATS ── */
+    .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:20px; margin-bottom:40px; }
+    .stat-card {
+      background:white; border-radius:16px; padding:24px 20px;
+      box-shadow:0 3px 15px rgba(123,26,42,0.08);
+      display:flex; align-items:center; gap:16px;
+    }
+    .stat-icon { font-size:2.2rem; }
+    .stat-num { font-family:'Playfair Display',serif; font-size:2rem; color:var(--bordeaux); line-height:1; }
+    .stat-label { font-size:0.8rem; color:var(--text-mid); margin-top:2px; }
+
+    /* ── SECTION HEADERS ── */
+    .section-head {
+      display:flex; align-items:center; justify-content:space-between;
+      margin-bottom:24px; flex-wrap:wrap; gap:14px;
+    }
+    .section-head h2 {
+      font-family:'Playfair Display',serif; font-size:1.6rem; color:var(--bordeaux-dark);
+    }
+
+    /* ── ADD FORM ── */
+    .form-card {
+      background:white; border-radius:20px; padding:34px;
+      box-shadow:0 4px 20px rgba(123,26,42,0.08);
+      margin-bottom:40px;
+      position:relative; overflow:hidden;
+    }
+    .form-card::before {
+      content:''; position:absolute; top:0; left:0; right:0; height:4px;
+      background:linear-gradient(90deg, var(--gold), var(--bordeaux));
+    }
+    .form-card h2 { font-family:'Playfair Display',serif; font-size:1.4rem; color:var(--bordeaux-dark); margin-bottom:24px; }
+    .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    @media(max-width:600px){ .form-grid{ grid-template-columns:1fr; } }
+    .form-group { display:flex; flex-direction:column; gap:7px; }
+    .form-group.full { grid-column:1/-1; }
+    .form-group label { font-size:0.78rem; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:var(--text-mid); }
+    .form-group input, .form-group textarea, .form-group select {
+      padding:12px 14px; border:2px solid var(--border); border-radius:10px;
+      font-family:'Lato',sans-serif; font-size:0.95rem; color:var(--text-dark);
+      transition:border 0.2s; outline:none; resize:vertical;
+    }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color:var(--bordeaux); }
+    .btn-add {
+      margin-top:22px; padding:14px 32px;
+      background:var(--bordeaux); color:white;
+      border:none; border-radius:12px;
+      font-family:'Lato',sans-serif; font-weight:700; font-size:0.95rem; letter-spacing:1px;
+      cursor:pointer; transition:background 0.2s, transform 0.2s;
+      display:inline-flex; align-items:center; gap:8px;
+    }
+    .btn-add:hover { background:var(--bordeaux-light); transform:translateY(-2px); }
+
+    /* ── PRODUCTS TABLE ── */
+    .products-card {
+      background:white; border-radius:20px;
+      box-shadow:0 4px 20px rgba(123,26,42,0.08);
+      overflow:hidden;
+    }
+    .products-card table { width:100%; border-collapse:collapse; }
+    .products-card thead { background:var(--bordeaux-dark); }
+    .products-card thead th {
+      padding:14px 18px; text-align:left;
+      font-size:0.75rem; font-weight:700; letter-spacing:2px;
+      text-transform:uppercase; color:rgba(255,255,255,0.75);
+    }
+    .products-card tbody tr { border-bottom:1px solid var(--border); transition:background 0.15s; }
+    .products-card tbody tr:last-child { border-bottom:none; }
+    .products-card tbody tr:hover { background:var(--gray); }
+    .products-card td { padding:16px 18px; vertical-align:middle; }
+    .td-name { font-family:'Playfair Display',serif; font-size:1.05rem; color:var(--bordeaux-dark); font-weight:700; }
+    .td-emoji { font-size:1.6rem; }
+    .td-price { font-weight:700; color:var(--bordeaux); font-size:1.05rem; }
+    .td-desc { color:var(--text-mid); font-size:0.85rem; max-width:220px; }
+    .tag-badge {
+      display:inline-block; background:var(--gold); color:white;
+      font-size:0.65rem; font-weight:700; letter-spacing:1px; text-transform:uppercase;
+      padding:3px 9px; border-radius:20px;
+    }
+    .actions { display:flex; gap:8px; align-items:center; }
+    .btn-edit {
+      padding:7px 16px; background:var(--gold); color:white;
+      border:none; border-radius:8px; font-family:'Lato',sans-serif;
+      font-size:0.8rem; font-weight:700; cursor:pointer; transition:background 0.2s;
+    }
+    .btn-edit:hover { background:var(--gold-light); }
+    .btn-delete {
+      padding:7px 16px; background:var(--red); color:white;
+      border:none; border-radius:8px; font-family:'Lato',sans-serif;
+      font-size:0.8rem; font-weight:700; cursor:pointer; transition:background 0.2s;
+    }
+    .btn-delete:hover { background:#e74c3c; }
+    .empty-state { text-align:center; padding:60px 20px; color:var(--text-mid); }
+    .empty-state .empty-icon { font-size:3.5rem; margin-bottom:12px; }
+
+    /* ── MODAL EDIT ── */
+    .modal-overlay {
+      position:fixed; inset:0; background:rgba(0,0,0,0.5);
+      display:none; align-items:center; justify-content:center;
+      z-index:200; padding:20px;
+    }
+    .modal-overlay.open { display:flex; }
+    .modal {
+      background:white; border-radius:20px; padding:36px;
+      width:100%; max-width:500px;
+      box-shadow:0 20px 60px rgba(0,0,0,0.25);
+      position:relative; overflow:hidden;
+      animation: modalIn 0.25s ease;
+    }
+    @keyframes modalIn { from{opacity:0;transform:scale(0.95)} to{opacity:1;transform:scale(1)} }
+    .modal::before {
+      content:''; position:absolute; top:0; left:0; right:0; height:4px;
+      background:linear-gradient(90deg, var(--gold), var(--bordeaux));
+    }
+    .modal h3 { font-family:'Playfair Display',serif; font-size:1.4rem; color:var(--bordeaux-dark); margin-bottom:24px; }
+    .modal-actions { display:flex; gap:12px; margin-top:24px; justify-content:flex-end; }
+    .btn-cancel {
+      padding:11px 24px; background:var(--gray); color:var(--text-mid);
+      border:none; border-radius:10px; font-family:'Lato',sans-serif;
+      font-weight:700; font-size:0.9rem; cursor:pointer;
+    }
+    .btn-save {
+      padding:11px 28px; background:var(--bordeaux); color:white;
+      border:none; border-radius:10px; font-family:'Lato',sans-serif;
+      font-weight:700; font-size:0.9rem; cursor:pointer; transition:background 0.2s;
+    }
+    .btn-save:hover { background:var(--bordeaux-light); }
+
+    /* ── TOAST ── */
+    .toast {
+      position:fixed; bottom:30px; right:30px;
+      background:var(--bordeaux-dark); color:white;
+      padding:14px 24px; border-radius:12px;
+      font-size:0.9rem; font-weight:700;
+      box-shadow:0 8px 30px rgba(0,0,0,0.25);
+      transform:translateY(80px); opacity:0;
+      transition:all 0.3s ease; z-index:300;
+    }
+    .toast.show { transform:translateY(0); opacity:1; }
+    .toast.success { background:var(--green); }
+    .toast.error   { background:var(--red); }
+
+    /* ── MOBILE TABLE ── */
+    @media(max-width:700px){
+      .products-card { overflow-x:auto; }
+      .td-desc { display:none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ════════════ LOGIN ════════════ -->
+<div id="login-screen">
+  <div class="login-box">
+    <div class="login-logo">🔐</div>
+    <h1>Espace Administrateur</h1>
+    <p>Vente d'Ignames Abidjan</p>
+    <div class="input-group">
+      <label>Mot de passe</label>
+      <input type="password" id="pwd-input" placeholder="Entrez votre mot de passe" onkeydown="if(event.key==='Enter') doLogin()"/>
+    </div>
+    <button class="btn-login" onclick="doLogin()">Se connecter</button>
+    <div class="login-error" id="login-error">❌ Mot de passe incorrect. Réessayez.</div>
+  </div>
+</div>
+
+<!-- ════════════ ADMIN ════════════ -->
+<div id="admin-screen">
+
+  <div class="topbar">
+    <div class="topbar-left">
+      <span>🍠</span>
+      <div>
+        <div class="topbar-title">Tableau de bord Admin</div>
+        <div class="topbar-sub">Vente d'Ignames Abidjan</div>
+      </div>
+    </div>
+    <button class="btn-logout" onclick="logout()">⬅ Déconnexion</button>
+  </div>
+
+  <div class="admin-body">
+
+    <!-- Stats -->
+    <div class="stats">
+      <div class="stat-card">
+        <div class="stat-icon">📦</div>
+        <div>
+          <div class="stat-num" id="stat-count">0</div>
+          <div class="stat-label">Produits actifs</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">💰</div>
+        <div>
+          <div class="stat-num" id="stat-min">—</div>
+          <div class="stat-label">Prix minimum (FCFA/kg)</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">⭐</div>
+        <div>
+          <div class="stat-num" id="stat-max">—</div>
+          <div class="stat-label">Prix maximum (FCFA/kg)</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🔗</div>
+        <div>
+          <div class="stat-num" style="font-size:1rem; padding-top:4px;">
+            <a href="vente-ignames-abidjan.html" target="_blank" style="color:var(--bordeaux); text-decoration:none; font-family:'Lato',sans-serif; font-size:0.85rem; font-weight:700;">Voir le site →</a>
+          </div>
+          <div class="stat-label">Page publique</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ajouter un produit -->
+    <div class="form-card">
+      <h2>➕ Ajouter un Produit</h2>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Nom du produit *</label>
+          <input type="text" id="new-name" placeholder="Ex: Igname Kponan"/>
+        </div>
+        <div class="form-group">
+          <label>Prix (FCFA/kg) *</label>
+          <input type="number" id="new-price" placeholder="Ex: 600" min="0"/>
+        </div>
+        <div class="form-group">
+          <label>Emoji</label>
+          <input type="text" id="new-emoji" placeholder="🍠" maxlength="4"/>
+        </div>
+        <div class="form-group">
+          <label>Badge (optionnel)</label>
+          <input type="text" id="new-badge" placeholder="Ex: Premium, Nouveau..."/>
+        </div>
+        <div class="form-group full">
+          <label>Description *</label>
+          <textarea id="new-desc" rows="3" placeholder="Décrivez l'igname, ses usages, sa saveur..."></textarea>
+        </div>
+      </div>
+      <button class="btn-add" onclick="addProduct()">
+        ✅ Ajouter le Produit
+      </button>
+    </div>
+
+    <!-- Liste produits -->
+    <div class="section-head">
+      <h2>📋 Mes Produits</h2>
+    </div>
+    <div class="products-card">
+      <table>
+        <thead>
+          <tr>
+            <th></th>
+            <th>Produit</th>
+            <th>Prix</th>
+            <th>Description</th>
+            <th>Badge</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="products-tbody">
+        </tbody>
+      </table>
+      <div class="empty-state" id="empty-state" style="display:none">
+        <div class="empty-icon">📭</div>
+        <p>Aucun produit pour l'instant.<br>Ajoutez votre premier produit ci-dessus !</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ════════════ MODAL EDIT ════════════ -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal">
+    <h3>✏️ Modifier le Produit</h3>
+    <input type="hidden" id="edit-id"/>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Nom du produit</label>
+        <input type="text" id="edit-name"/>
+      </div>
+      <div class="form-group">
+        <label>Prix (FCFA/kg)</label>
+        <input type="number" id="edit-price" min="0"/>
+      </div>
+      <div class="form-group">
+        <label>Emoji</label>
+        <input type="text" id="edit-emoji" maxlength="4"/>
+      </div>
+      <div class="form-group">
+        <label>Badge</label>
+        <input type="text" id="edit-badge"/>
+      </div>
+      <div class="form-group full">
+        <label>Description</label>
+        <textarea id="edit-desc" rows="3"></textarea>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal()">Annuler</button>
+      <button class="btn-save" onclick="saveEdit()">💾 Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ TOAST ════════════ -->
+<div class="toast" id="toast"></div>
+
+<script>
+  // ── MOT DE PASSE (changez ici si besoin) ──
+  const PASSWORD = "admin123";
+
+  // ── PRODUITS PAR DÉFAUT ──
+  let products = JSON.parse(localStorage.getItem('ignames_products') || 'null') || [
+    { id: 1, name: "Igname Kponan",  price: 600, emoji: "🍠", desc: "L'igname Kponan est la variété la plus prisée d'Abidjan. Chair ferme, goût riche et savoureux. Idéale pour le foutou, le ragoût ou bouillie.", badge: "Premium" },
+    { id: 2, name: "Igname Assawa",  price: 500, emoji: "🍠", desc: "L'igname Assawa, douce et légèrement farineuse. Parfaite pour les plats en sauce, les fritures ou la purée d'igname maison.", badge: "" },
+    { id: 3, name: "Igname Krinkrin",price: 500, emoji: "🍠", desc: "L'igname Krinkrin, variété locale appréciée pour sa texture moelleuse et son goût authentique. Excellente pour la soupe et les plats traditionnels.", badge: "" },
+  ];
+  let nextId = Math.max(...products.map(p=>p.id), 0) + 1;
+
+  function save() { localStorage.setItem('ignames_products', JSON.stringify(products)); }
+
+  // ── LOGIN ──
+  function doLogin() {
+    const val = document.getElementById('pwd-input').value;
+    if (val === PASSWORD) {
+      document.getElementById('login-screen').style.display = 'none';
+      document.getElementById('admin-screen').style.display = 'block';
+      renderProducts();
+    } else {
+      document.getElementById('login-error').style.display = 'block';
+      document.getElementById('pwd-input').value = '';
+      document.getElementById('pwd-input').focus();
+    }
+  }
+
+  function logout() {
+    document.getElementById('login-screen').style.display = 'flex';
+    document.getElementById('admin-screen').style.display = 'none';
+    document.getElementById('pwd-input').value = '';
+    document.getElementById('login-error').style.display = 'none';
+  }
+
+  // ── TOAST ──
+  function showToast(msg, type='success') {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.className = 'toast show ' + type;
+    setTimeout(() => { t.className = 'toast'; }, 3000);
+  }
+
+  // ── RENDER ──
+  function renderProducts() {
+    const tbody = document.getElementById('products-tbody');
+    const empty = document.getElementById('empty-state');
+    tbody.innerHTML = '';
+
+    if (products.length === 0) {
+      empty.style.display = 'block';
+    } else {
+      empty.style.display = 'none';
+      products.forEach(p => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="td-emoji">${p.emoji || '🍠'}</td>
+          <td class="td-name">${p.name}</td>
+          <td class="td-price">${p.price.toLocaleString('fr-FR')} F</td>
+          <td class="td-desc">${p.desc.substring(0,80)}${p.desc.length>80?'…':''}</td>
+          <td>${p.badge ? `<span class="tag-badge">${p.badge}</span>` : '<span style="color:#bbb;font-size:0.8rem">—</span>'}</td>
+          <td>
+            <div class="actions">
+              <button class="btn-edit" onclick="openEdit(${p.id})">✏️ Modifier</button>
+              <button class="btn-delete" onclick="deleteProduct(${p.id})">🗑 Supprimer</button>
+            </div>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    // Stats
+    document.getElementById('stat-count').textContent = products.length;
+    if (products.length > 0) {
+      const prices = products.map(p=>p.price);
+      document.getElementById('stat-min').textContent = Math.min(...prices).toLocaleString('fr-FR');
+      document.getElementById('stat-max').textContent = Math.max(...prices).toLocaleString('fr-FR');
+    } else {
+      document.getElementById('stat-min').textContent = '—';
+      document.getElementById('stat-max').textContent = '—';
+    }
+  }
+
+  // ── ADD ──
+  function addProduct() {
+    const name  = document.getElementById('new-name').value.trim();
+    const price = parseInt(document.getElementById('new-price').value);
+    const desc  = document.getElementById('new-desc').value.trim();
+    const emoji = document.getElementById('new-emoji').value.trim() || '🍠';
+    const badge = document.getElementById('new-badge').value.trim();
+
+    if (!name)          { showToast('⚠️ Entrez le nom du produit', 'error'); return; }
+    if (!price || price <= 0) { showToast('⚠️ Entrez un prix valide', 'error'); return; }
+    if (!desc)          { showToast('⚠️ Entrez une description', 'error'); return; }
+
+    products.push({ id: nextId++, name, price, emoji, desc, badge });
+    save();
+    renderProducts();
+
+    document.getElementById('new-name').value = '';
+    document.getElementById('new-price').value = '';
+    document.getElementById('new-desc').value = '';
+    document.getElementById('new-emoji').value = '';
+    document.getElementById('new-badge').value = '';
+
+    showToast('✅ Produit ajouté avec succès !');
+  }
+
+  // ── DELETE ──
+  function deleteProduct(id) {
+    if (!confirm('Voulez-vous vraiment supprimer ce produit ?')) return;
+    products = products.filter(p => p.id !== id);
+    save();
+    renderProducts();
+    showToast('🗑 Produit supprimé.', 'error');
+  }
+
+  // ── EDIT MODAL ──
+  function openEdit(id) {
+    const p = products.find(p => p.id === id);
+    if (!p) return;
+    document.getElementById('edit-id').value    = p.id;
+    document.getElementById('edit-name').value  = p.name;
+    document.getElementById('edit-price').value = p.price;
+    document.getElementById('edit-emoji').value = p.emoji;
+    document.getElementById('edit-desc').value  = p.desc;
+    document.getElementById('edit-badge').value = p.badge;
+    document.getElementById('modal-overlay').classList.add('open');
+  }
+
+  function closeModal() {
+    document.getElementById('modal-overlay').classList.remove('open');
+  }
+
+  function saveEdit() {
+    const id    = parseInt(document.getElementById('edit-id').value);
+    const name  = document.getElementById('edit-name').value.trim();
+    const price = parseInt(document.getElementById('edit-price').value);
+    const emoji = document.getElementById('edit-emoji').value.trim() || '🍠';
+    const desc  = document.getElementById('edit-desc').value.trim();
+    const badge = document.getElementById('edit-badge').value.trim();
+
+    if (!name)          { showToast('⚠️ Entrez le nom du produit', 'error'); return; }
+    if (!price || price <= 0) { showToast('⚠️ Entrez un prix valide', 'error'); return; }
+    if (!desc)          { showToast('⚠️ Entrez une description', 'error'); return; }
+
+    const idx = products.findIndex(p => p.id === id);
+    if (idx !== -1) { products[idx] = { id, name, price, emoji, desc, badge }; }
+    save();
+    renderProducts();
+    closeModal();
+    showToast('💾 Modifications enregistrées !');
+  }
+
+  // Fermer modal en cliquant dehors
+  document.getElementById('modal-overlay').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+</script>
+</body>
+</html>
